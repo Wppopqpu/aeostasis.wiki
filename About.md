@@ -26,8 +26,8 @@ using namespace aeos;
 
 using MyMap = EmptyMap::Apply
     < SetAt<A, MyA>
-    , SetAt<B, FetchFrom<A>>
-    , SetAt<C, AsTemplate<MyC, FetchFrom<A>, FetchFrom<B>>>
+    , SetAt<B, FetchByKey<A>>
+    , SetAt<C, AsTemplate<MyC, FetchByKey<A>, FetchByKey<B>>>
     >;
 MyMap::Get<A>;//MyA
 MyMap::Get<B>;//MyA
